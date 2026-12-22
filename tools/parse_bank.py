@@ -92,6 +92,8 @@ def parse(fname, code, short):
             problems.append(f"{code}-{sec[1]}-{m.group(1)}")
             continue
         stem, opts = parts
+        if stem.startswith("(本題刪題)") or stem.startswith("（本題刪題）"):   # 官方已刪的題目不會考，不收
+            continue
         ans = [int(c) for c in m.group(2)]
         img = None
         if not any(opts):  # 選項是圖片（環保標章、節能標章），整段截圖
